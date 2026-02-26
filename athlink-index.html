@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AthLink — India's Sports Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="athlink-styles.css">
+</head>
+<body>
+
+<div class="india-mission-banner"></div>
+<div id="toast" class="toast"></div>
+
+<!-- ============================================================
+     MODAL: Post Opportunity
+============================================================ -->
+<div class="modal-overlay" id="modal-opp">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Post Opportunity</div>
+      <button class="btn-modal-close" onclick="closeModal('modal-opp')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Opportunity Type</label>
+        <select class="form-input sf-select">
+          <option>Sponsorship</option><option>Trial</option><option>Training Program</option><option>Mentorship</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Title</label>
+        <input type="text" class="form-input" placeholder="e.g., National Cricket Academy Trials 2025">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-input" rows="3" placeholder="Describe the opportunity..."></textarea>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group">
+          <label class="form-label">Sport</label>
+          <select class="form-input sf-select"><option>Cricket</option><option>Kabaddi</option><option>Football</option><option>Athletics</option><option>Wrestling</option><option>Badminton</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Deadline</label>
+          <input type="date" class="form-input">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-opp')">Cancel</button>
+      <button class="btn-form-submit" style="width:auto;padding:10px 24px" onclick="showToast('✅ Opportunity posted successfully!');closeModal('modal-opp')">Post Opportunity</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     LANDING PAGE
+============================================================ -->
+<div id="page-landing" class="page active">
+  <div class="bg-circle bg-circle-1"></div>
+  <div class="bg-circle bg-circle-2"></div>
+  <div class="bg-circle bg-circle-3"></div>
+
+  <!-- NAV -->
+  <nav class="land-nav">
+    <div class="land-logo">
+      <div class="land-logo-icon">
+        <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF6B00"/>
+              <stop offset="100%" stop-color="#FF2D00"/>
+            </linearGradient>
+            <linearGradient id="lg2" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF8C3A"/>
+              <stop offset="100%" stop-color="#FF6B00"/>
+            </linearGradient>
+          </defs>
+          <!-- Hexagon background -->
+          <path d="M21 2L37.5 11.5V30.5L21 40L4.5 30.5V11.5Z" fill="url(#lg1)"/>
+          <!-- Inner glow ring -->
+          <path d="M21 5L35 13.5V28.5L21 37L7 28.5V13.5Z" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+          <!-- A lettermark -->
+          <path d="M14.5 30L21 12L27.5 30" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Crossbar of A -->
+          <path d="M17 24H25" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+          <!-- Motion arc / athlete speed line -->
+          <path d="M28.5 15Q34 10 36 14" stroke="rgba(255,255,255,0.6)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path d="M29.5 18Q35 14 36.5 18" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="land-logo-text">Ath<span>Link</span></div>
+    </div>
+    <ul class="land-nav-links">
+      <li><a href="#">Features</a></li>
+      <li><a href="#">Athletes</a></li>
+      <li><a href="#">Coaches</a></li>
+      <li><a href="#">Sponsors</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#" onclick="showAuth()" class="btn-nav-cta">Join Free</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="land-hero">
+    <div class="hero-left">
+      <div class="hero-tag">🇮🇳 India's #1 Sports Network</div>
+      <h1 class="hero-headline">
+        ELEVATE
+        <span class="accent">INDIAN</span>
+        <span class="sub-accent">SPORTS</span>
+      </h1>
+      <p class="hero-sub">
+        Where athletes from every corner of India connect with coaches, earn sponsorships, and build legendary careers. No gatekeepers. No borders. Just sport.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showAuth()">
+          🚀 Join as Athlete
+        </button>
+        <button class="btn-ghost" onclick="showAuth()">
+          Find Talent →
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">42K+</div>
+          <div class="hero-stat-label">Athletes</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">8.2K</div>
+          <div class="hero-stat-label">Coaches</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">1.4K</div>
+          <div class="hero-stat-label">Sponsors</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">28</div>
+          <div class="hero-stat-label">States</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="profile-stack">
+        <div class="mini-card featured">
+          <div style="display:flex;gap:14px;align-items:center">
+            <div class="mc-avatar" style="background:linear-gradient(135deg,#FF6B00,#FF4D00)">🏃</div>
+            <div>
+              <div class="mc-name">Priya Sharma</div>
+              <div class="mc-role role-athlete">Athlete</div>
+              <div class="mc-sport">🏸 Badminton • Rajasthan</div>
+            </div>
+          </div>
+          <div class="mc-stats">
+            <div><div class="mc-stat-v">47</div><div class="mc-stat-l">Matches</div></div>
+            <div><div class="mc-stat-v">89%</div><div class="mc-stat-l">Win Rate</div></div>
+            <div><div class="mc-stat-v">3</div><div class="mc-stat-l">Titles</div></div>
+          </div>
+          <div class="mc-badge">🏅 State Champion 2024</div>
+        </div>
+        <div class="mini-card">
+          <div class="mc-avatar" style="background:rgba(0,200,122,0.15)">👨‍🏫</div>
+          <div class="mc-name">Ravi Kumar</div>
+          <div class="mc-role role-coach">Coach</div>
+          <div class="mc-sport">⚽ Football</div>
+          <div class="mc-stats">
+            <div><div class="mc-stat-v">12</div><div class="mc-stat-l">Years</div></div>
+            <div><div class="mc-stat-v">240</div><div class="mc-stat-l">Athletes</div></div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="mc-avatar" style="background:rgba(147,112,219,0.15)">🏢</div>
+          <div class="mc-name">Tata Sports</div>
+          <div class="mc-role role-sponsor">Sponsor</div>
+          <div class="mc-sport">All Sports</div>
+          <div class="mc-stats">
+            <div><div class="mc-stat-v">₹2Cr</div><div class="mc-stat-l">Budget</div></div>
+            <div><div class="mc-stat-v">18</div><div class="mc-stat-l">Sponsored</div></div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="mc-avatar" style="background:linear-gradient(135deg,#FF6B00,#FF4D00)">🤸</div>
+          <div class="mc-name">Ananya Patel</div>
+          <div class="mc-role role-athlete">Athlete</div>
+          <div class="mc-sport">🤼 Wrestling • Gujarat</div>
+          <div class="mc-badge">⭐ Rising Star</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="land-features">
+    <div class="section-tag">Features</div>
+    <h2 class="section-title">BUILT FOR EVERY<br>SPORT, EVERY STATE</h2>
+    <p class="section-sub">Tools that solve India's unique sports challenges—from rural talent discovery to urban sponsorship matching.</p>
+
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon feat-icon-orange">🏅</div>
+        <div class="feat-title">Digital Sports Identity</div>
+        <div class="feat-desc">Athletes from remote Jharkhand to urban Delhi get a verified digital profile—your achievements, stats, and story in one trusted place. No more informal word-of-mouth.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon feat-icon-green">🎯</div>
+        <div class="feat-title">Smart Talent Discovery</div>
+        <div class="feat-desc">Coaches and sponsors can filter athletes by sport, position, age, state, and performance metrics. Find the next Neeraj Chopra before they go unnoticed.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon feat-icon-blue">💰</div>
+        <div class="feat-title">Sponsorship Marketplace</div>
+        <div class="feat-desc">Transparent sponsorship listings—from grassroots local brands to national corporations. Athletes apply directly. No middlemen. Equal opportunity.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon feat-icon-purple">📹</div>
+        <div class="feat-title">Highlight Reels & Media</div>
+        <div class="feat-desc">Upload match videos, training clips, and achievement certificates. Let your performance speak louder than your connections.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon feat-icon-orange">🤝</div>
+        <div class="feat-title">Mentorship Network</div>
+        <div class="feat-desc">Veterans and coaches offer structured mentorship programs. Athletes from tier-3 cities access coaching quality previously only available to metro elites.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon feat-icon-green">📊</div>
+        <div class="feat-title">Performance Analytics</div>
+        <div class="feat-desc">Track progress over time with a personal analytics dashboard. Show measurable growth to attract better coaches and bigger sponsors.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <div class="land-how">
+    <div class="land-how-inner">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title" style="margin-bottom:8px">YOUR JOURNEY<br>STARTS HERE</h2>
+      <p class="section-sub">Choose your role. Build your future.</p>
+
+      <div class="roles-tabs">
+        <button class="role-tab active-tab" onclick="switchRoleTab(this,'tab-athlete')">🏃 Athlete</button>
+        <button class="role-tab" onclick="switchRoleTab(this,'tab-coach')">👨‍🏫 Coach</button>
+        <button class="role-tab" onclick="switchRoleTab(this,'tab-sponsor')">🏢 Sponsor</button>
+      </div>
+
+      <div id="tab-athlete" class="role-content active-content">
+        <div class="role-steps">
+          <div class="role-step">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Create your Sports Profile</div>
+              <div class="step-desc">Build a verified digital identity with your sport, position, stats, videos, and certifications. It's your permanent record.</div>
+            </div>
+          </div>
+          <div class="role-step">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">Showcase Achievements</div>
+              <div class="step-desc">Share trophies, medals, and performance highlights on your sports feed. Build a following across India's sports community.</div>
+            </div>
+          </div>
+          <div class="role-step">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">Apply for Opportunities</div>
+              <div class="step-desc">Browse trials, training programs, and sponsorships. Apply directly. Get discovered by coaches and brands actively looking for talent.</div>
+            </div>
+          </div>
+        </div>
+        <div class="role-visual">
+          <div style="font-size:13px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px">Sample Profile</div>
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px">
+            <div style="width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,#FF6B00,#FF4D00);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">🏹</div>
+            <div>
+              <div style="font-weight:800;font-size:16px;color:#fff">Arjun Tiwari</div>
+              <div style="font-size:13px;color:rgba(255,255,255,0.6)">Archery • Madhya Pradesh</div>
+              <div style="margin-top:4px;display:flex;gap:6px;">
+                <span style="background:rgba(255,107,0,0.2);color:#FF8C3A;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;text-transform:uppercase">Athlete</span>
+                <span style="background:rgba(0,200,122,0.15);color:#00C87A;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;">✓ Verified</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">
+            <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:10px;text-align:center">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#FF6B00;line-height:1">24</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.45);text-transform:uppercase">Gold Medals</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:10px;text-align:center">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#FF6B00;line-height:1">3</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.45);text-transform:uppercase">Nationals</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:10px;text-align:center">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#FF6B00;line-height:1">18K</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.45);text-transform:uppercase">Views</div>
+            </div>
+          </div>
+          <div style="background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.2);border-radius:10px;padding:12px;font-size:13px;color:rgba(255,255,255,0.7)">
+            🎯 2 New Sponsorship Opportunities matching your profile
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-coach" class="role-content">
+        <div class="role-steps">
+          <div class="role-step">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Build Your Coaching Profile</div>
+              <div class="step-desc">Showcase your experience, certifications, training philosophy, and athlete success stories across India.</div>
+            </div>
+          </div>
+          <div class="role-step">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">Discover Athletes Nationwide</div>
+              <div class="step-desc">Use our advanced search to find athletes by sport, location, age, and performance level. No geography limits.</div>
+            </div>
+          </div>
+          <div class="role-step">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">Post Trials & Programs</div>
+              <div class="step-desc">Announce trials, training camps, and mentorship programs. Receive applications from qualified athletes instantly.</div>
+            </div>
+          </div>
+        </div>
+        <div class="role-visual">
+          <div style="font-size:13px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px">Active Trial Listing</div>
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin-bottom:12px">
+            <div style="font-weight:800;color:#fff;margin-bottom:4px">⚽ Junior Football Trials — Delhi</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:10px">Ages 14–18 • SAI Thyagraj Stadium</div>
+            <div style="display:flex;gap:10px">
+              <span style="background:rgba(0,200,122,0.15);color:#00C87A;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px">34 Applications</span>
+              <span style="background:rgba(255,107,0,0.15);color:#FF8C3A;font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px">Deadline: Dec 20</span>
+            </div>
+          </div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:10px">Top Applicants</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.05);border-radius:9px;padding:10px">
+              <span style="font-size:20px">⚽</span>
+              <div style="flex:1"><div style="font-weight:700;color:#fff;font-size:13px">Rahul Singh, 16</div><div style="font-size:11px;color:rgba(255,255,255,0.5)">Striker • Lucknow</div></div>
+              <span style="background:rgba(0,200,122,0.15);color:#00C87A;font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px">92% Match</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-sponsor" class="role-content">
+        <div class="role-steps">
+          <div class="role-step">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Define Your Criteria</div>
+              <div class="step-desc">Set your budget, preferred sports, target regions, and athlete profile. Be as specific as a national scout or as broad as a CSR campaign.</div>
+            </div>
+          </div>
+          <div class="role-step">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">Discover Verified Talent</div>
+              <div class="step-desc">Browse AI-matched athlete profiles with verified achievements, engagement metrics, and performance data. Make informed investment decisions.</div>
+            </div>
+          </div>
+          <div class="role-step">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">Post & Manage Sponsorships</div>
+              <div class="step-desc">Create transparent sponsorship listings. Track athlete progress. Build genuine, long-term partnerships that fuel India's sporting future.</div>
+            </div>
+          </div>
+        </div>
+        <div class="role-visual">
+          <div style="font-size:13px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px">Sponsor Dashboard</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+            <div style="background:rgba(255,255,255,0.07);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#FF6B00">12</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.4);text-transform:uppercase">Sponsored</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.07);border-radius:10px;padding:12px;text-align:center">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#FF6B00">4.2x</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.4);text-transform:uppercase">Avg ROI</div>
+            </div>
+          </div>
+          <div style="background:rgba(0,200,122,0.1);border:1px solid rgba(0,200,122,0.2);border-radius:10px;padding:12px">
+            <div style="font-weight:700;color:#00C87A;font-size:13px;margin-bottom:4px">🌟 AI Match Alert</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.6)">Priya Sharma from Jaipur matches your Badminton criteria. 96% compatibility score.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="land-footer">
+      <div class="footer-brand">
+        <div class="land-logo">
+          <div class="land-logo-icon" style="width:36px;height:36px">
+            <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="lgf" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF6B00"/><stop offset="100%" stop-color="#FF2D00"/></linearGradient></defs>
+              <path d="M21 2L37.5 11.5V30.5L21 40L4.5 30.5V11.5Z" fill="url(#lgf)"/>
+              <path d="M21 5L35 13.5V28.5L21 37L7 28.5V13.5Z" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+              <path d="M14.5 30L21 12L27.5 30" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M17 24H25" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M28.5 15Q34 10 36 14" stroke="rgba(255,255,255,0.6)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+              <path d="M29.5 18Q35 14 36.5 18" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="land-logo-text" style="font-size:24px">Ath<span>Link</span></div>
+        </div>
+        <p>Building a transparent, inclusive sports ecosystem for every athlete, coach, and sponsor across Bharat — from Kashmir to Kanyakumari.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <a href="#">Athletes</a>
+        <a href="#">Coaches</a>
+        <a href="#">Sponsors</a>
+        <a href="#">Opportunities</a>
+        <a href="#">Analytics</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About Us</a>
+        <a href="#">Mission</a>
+        <a href="#">Partners</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#">Help Center</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 AthLink India. Made with ❤️ for Indian Sports.</div>
+      <div class="footer-tricolor">
+        <div class="tricolor-bar" style="background:#FF6B00"></div>
+        <div class="tricolor-bar" style="background:#FFFFFF;opacity:0.6"></div>
+        <div class="tricolor-bar" style="background:#138808"></div>
+        <span style="margin-left:6px;color:rgba(255,255,255,0.4);font-size:11px">Powered by India's sports spirit</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     AUTH PAGE
+============================================================ -->
+<div id="page-auth" class="page">
+  <div class="auth-left">
+    <div class="land-logo">
+      <div class="land-logo-icon">
+        <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="lga" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF6B00"/><stop offset="100%" stop-color="#FF2D00"/></linearGradient></defs>
+          <path d="M21 2L37.5 11.5V30.5L21 40L4.5 30.5V11.5Z" fill="url(#lga)"/>
+          <path d="M21 5L35 13.5V28.5L21 37L7 28.5V13.5Z" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+          <path d="M14.5 30L21 12L27.5 30" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M17 24H25" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M28.5 15Q34 10 36 14" stroke="rgba(255,255,255,0.6)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path d="M29.5 18Q35 14 36.5 18" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="land-logo-text">Ath<span>Link</span></div>
+    </div>
+    <div class="auth-left-content">
+      <p style="color:rgba(255,255,255,0.5);font-size:14px;text-transform:uppercase;letter-spacing:1px">India's Sports Network</p>
+      <div class="auth-big-text">
+        YOUR<br>GAME.<br><span>YOUR</span><br>FUTURE.
+      </div>
+      <div class="auth-testimonial">
+        <p class="auth-test-text">"AthLink helped me find a national-level coach from Bihar. Without this platform, I'd still be training in my village with no guidance."</p>
+        <div class="auth-test-author">
+          <div class="test-avatar">🏋️</div>
+          <div>
+            <div class="test-name">Sunita Kumari</div>
+            <div class="test-role-info">Weightlifter • Jharkhand</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <div class="auth-tab-switch">
+        <button class="auth-tab active" onclick="switchAuthTab(this,'login')">Sign In</button>
+        <button class="auth-tab" onclick="switchAuthTab(this,'signup')">Join Now</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="auth-login">
+        <div class="auth-form-title">Welcome back 👋</div>
+        <div class="auth-form-sub">Sign in to your AthLink account</div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="Enter your password">
+        </div>
+        <div style="text-align:right;margin-bottom:20px">
+          <a href="#" style="font-size:13px;color:var(--saffron);font-weight:600">Forgot password?</a>
+        </div>
+        <button class="btn-form-submit" onclick="enterApp()">Sign In to AthLink</button>
+        <div class="auth-divider">or continue with</div>
+        <button class="btn-ghost" style="width:100%;justify-content:center;background:var(--off-white);color:var(--text-dark);border-color:var(--gray-6)" onclick="enterApp()">
+          📱 Continue with Phone Number
+        </button>
+      </div>
+
+      <!-- SIGNUP -->
+      <div id="auth-signup" class="hide">
+        <div class="auth-form-title">Join AthLink 🚀</div>
+        <div class="auth-form-sub">Create your sports profile in 2 minutes</div>
+
+        <div class="form-group">
+          <label class="form-label">I am a...</label>
+          <div class="role-select-grid">
+            <button class="role-select-btn selected" onclick="selectRole(this)">
+              <span class="rs-icon">🏃</span>
+              <div class="rs-label">Athlete</div>
+            </button>
+            <button class="role-select-btn" onclick="selectRole(this)">
+              <span class="rs-icon">👨‍🏫</span>
+              <div class="rs-label">Coach</div>
+            </button>
+            <button class="role-select-btn" onclick="selectRole(this)">
+              <span class="rs-icon">🏢</span>
+              <div class="rs-label">Sponsor</div>
+            </button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="Arjun">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Kumar">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="arjun@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone (for OTP)</label>
+          <input type="tel" class="form-input" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sport</label>
+          <select class="form-input sf-select">
+            <option value="">Select your sport...</option>
+            <option>Cricket</option><option>Kabaddi</option><option>Football</option>
+            <option>Badminton</option><option>Wrestling</option><option>Athletics</option>
+            <option>Shooting</option><option>Archery</option><option>Boxing</option>
+            <option>Weightlifting</option><option>Hockey</option><option>Chess</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">State</label>
+          <select class="form-input sf-select">
+            <option value="">Select your state...</option>
+            <option>Uttar Pradesh</option><option>Maharashtra</option><option>Delhi</option>
+            <option>Karnataka</option><option>Tamil Nadu</option><option>Punjab</option>
+            <option>Haryana</option><option>Rajasthan</option><option>Gujarat</option>
+            <option>Jharkhand</option><option>Bihar</option><option>Odisha</option>
+            <option>West Bengal</option><option>Madhya Pradesh</option><option>Kerala</option>
+          </select>
+        </div>
+        <button class="btn-form-submit" onclick="enterApp()">🚀 Create My Profile</button>
+        <p style="font-size:12px;color:var(--gray-4);text-align:center;margin-top:12px">By joining, you agree to our Terms of Service and align with India's sports development mission</p>
+      </div>
+
+      <p style="text-align:center;margin-top:20px;font-size:13px;color:var(--gray-3)">
+        <a href="#" onclick="showLanding()" style="color:var(--saffron);font-weight:600">← Back to home</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN APP
+============================================================ -->
+<div id="page-app" class="page">
+
+  <!-- TOP NAV -->
+  <nav class="app-nav">
+    <div class="nav-logo" onclick="showLanding()" style="cursor:pointer">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="lgn" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FF6B00"/><stop offset="100%" stop-color="#FF2D00"/></linearGradient></defs>
+          <path d="M21 2L37.5 11.5V30.5L21 40L4.5 30.5V11.5Z" fill="url(#lgn)"/>
+          <path d="M21 5L35 13.5V28.5L21 37L7 28.5V13.5Z" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>
+          <path d="M14.5 30L21 12L27.5 30" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M17 24H25" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M28.5 15Q34 10 36 14" stroke="rgba(255,255,255,0.6)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path d="M29.5 18Q35 14 36.5 18" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div>Ath<span>Link</span></div>
+    </div>
+    <div class="nav-search-wrap">
+      <div class="nav-search-icon">🔍</div>
+      <input class="nav-search" type="text" placeholder="Search athletes, coaches, sports...">
+    </div>
+    <ul class="nav-links">
+      <li class="nav-link active" onclick="switchView('feed',this)">
+        <span class="nav-icon">🏠</span> Feed
+      </li>
+      <li class="nav-link" onclick="switchView('search',this)">
+        <span class="nav-icon">🔍</span> Discover
+      </li>
+      <li class="nav-link" onclick="switchView('profile',this)">
+        <span class="nav-icon">👤</span> Profile
+      </li>
+      <li class="nav-link" onclick="switchView('opportunities',this)">
+        <span class="nav-icon">💼</span> Opportunities
+      </li>
+      <li class="nav-link" onclick="switchView('messages',this)">
+        <span class="nav-icon">💬</span> Messages
+        <span class="snav-count">3</span>
+      </li>
+    </ul>
+    <div class="nav-notif" onclick="showToast('🔔 3 new notifications: 2 connection requests, 1 sponsorship match')">
+      🔔<div class="notif-dot"></div>
+    </div>
+    <div class="nav-avatar" onclick="switchView('profile',null)">🏃</div>
+  </nav>
+
+  <!-- ===== FEED VIEW ===== -->
+  <div id="view-feed" class="app-body">
+    <!-- LEFT -->
+    <aside class="sidebar-left">
+      <div class="profile-card">
+        <div class="profile-banner"></div>
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar">🏃</div>
+        </div>
+        <div class="profile-info">
+          <div class="profile-name">Priya Sharma</div>
+          <div class="profile-role-badge badge-athlete">🏸 Athlete</div>
+          <div class="profile-sport">Badminton • Rajasthan</div>
+          <div class="profile-mini-stats">
+            <div class="pms"><div class="pms-val">847</div><div class="pms-lbl">Connections</div></div>
+            <div class="pms"><div class="pms-val">12.4K</div><div class="pms-lbl">Profile Views</div></div>
+            <div class="pms"><div class="pms-val">24</div><div class="pms-lbl">Posts</div></div>
+            <div class="pms"><div class="pms-val">3</div><div class="pms-lbl">Sponsors</div></div>
+          </div>
+          <button class="btn-edit-profile" onclick="switchView('profile',null)">View My Profile →</button>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="snav-item active" onclick="switchView('feed',null)">
+          <span class="snav-icon">🏠</span> Home Feed
+        </div>
+        <div class="snav-item" onclick="switchView('search',null)">
+          <span class="snav-icon">🔍</span> Discover Talent
+        </div>
+        <div class="snav-item" onclick="switchView('opportunities',null)">
+          <span class="snav-icon">💼</span> Opportunities
+          <span class="snav-count">5</span>
+        </div>
+        <div class="snav-item" onclick="switchView('messages',null)">
+          <span class="snav-icon">💬</span> Messages
+          <span class="snav-count">3</span>
+        </div>
+        <div class="snav-item" onclick="showToast('📊 Analytics dashboard coming soon!')">
+          <span class="snav-icon">📊</span> Analytics
+        </div>
+        <div class="snav-item" onclick="showToast('🎓 Certifications section coming soon!')">
+          <span class="snav-icon">🎓</span> Certifications
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-feed">
+      <!-- Filter Pills -->
+      <div class="feed-filter">
+        <button class="filter-pill active" onclick="setFilter(this)">All Sports</button>
+        <button class="filter-pill" onclick="setFilter(this)">🏏 Cricket</button>
+        <button class="filter-pill" onclick="setFilter(this)">🏸 Badminton</button>
+        <button class="filter-pill" onclick="setFilter(this)">⚽ Football</button>
+        <button class="filter-pill" onclick="setFilter(this)">🤼 Wrestling</button>
+        <button class="filter-pill" onclick="setFilter(this)">🏊 Swimming</button>
+        <button class="filter-pill" onclick="setFilter(this)">🏹 Archery</button>
+        <button class="filter-pill" onclick="setFilter(this)">🥊 Boxing</button>
+      </div>
+
+      <!-- Composer -->
+      <div class="post-composer">
+        <div class="composer-top">
+          <div class="composer-avatar">🏃</div>
+          <input class="composer-input" type="text" placeholder="Share an achievement, update, or milestone..." id="post-input">
+        </div>
+        <div class="composer-actions">
+          <button class="composer-action-btn" onclick="showToast('📹 Video upload feature')">📹 Video</button>
+          <button class="composer-action-btn" onclick="showToast('🖼️ Photo upload feature')">🖼️ Photo</button>
+          <button class="composer-action-btn" onclick="showToast('🏆 Achievement badge feature')">🏆 Achievement</button>
+          <button class="btn-primary" style="padding:8px 20px;font-size:13px;margin-left:auto" onclick="createPost()">Post</button>
+        </div>
+      </div>
+
+      <!-- Posts -->
+      <div id="feed-posts">
+
+        <div class="feed-post">
+          <div class="post-header">
+            <div class="post-author-avatar" style="background:linear-gradient(135deg,#FF6B00,#FF4D00)">🏸</div>
+            <div class="post-author-info">
+              <div class="post-author-name">Priya Sharma</div>
+              <div class="post-author-meta">
+                <span class="post-role-tag badge-athlete">Athlete</span>
+                <span class="post-time">2 hours ago • Jaipur, Rajasthan</span>
+              </div>
+            </div>
+            <button class="post-more">⋯</button>
+          </div>
+          <div class="post-body">
+            <p class="post-text">Won the <span class="highlight">Rajasthan State Badminton Championship 2024</span> in Women's Singles! 🏆 This win is dedicated to every girl who's been told she can't make it to the top. Your background doesn't define your ceiling.</p>
+            <div class="post-achievement">
+              <div class="ach-icon">🥇</div>
+              <div>
+                <div class="ach-title">Rajasthan State Champion 2024</div>
+                <div class="ach-sub">Badminton Women's Singles • December 2024</div>
+              </div>
+            </div>
+          </div>
+          <div class="post-actions">
+            <button class="post-action-btn liked" onclick="toggleLike(this)">👏 234 Claps</button>
+            <button class="post-action-btn" onclick="showToast('💬 Comments coming soon!')">💬 48 Comments</button>
+            <button class="post-action-btn" onclick="showToast('🔗 Link copied!')">🔗 Share</button>
+          </div>
+        </div>
+
+        <div class="feed-post" style="animation-delay:0.1s">
+          <div class="post-header">
+            <div class="post-author-avatar" style="background:linear-gradient(135deg,#0A2E1F,#1A7A4A)">👨‍🏫</div>
+            <div class="post-author-info">
+              <div class="post-author-name">Coach Ravi Kumar</div>
+              <div class="post-author-meta">
+                <span class="post-role-tag badge-coach">Coach</span>
+                <span class="post-time">5 hours ago • Delhi</span>
+              </div>
+            </div>
+            <button class="post-more">⋯</button>
+          </div>
+          <div class="post-body">
+            <p class="post-text">🚨 <strong>TRIALS OPEN:</strong> Looking for talented <span class="highlight">Under-17 Football players</span> for SAI National Training Camp. Boys and girls from any state welcome to apply. No city bias. Pure talent selection.</p>
+            <div style="background:linear-gradient(135deg,rgba(0,200,122,0.08),rgba(0,200,122,0.03));border:1px solid rgba(0,200,122,0.2);border-radius:12px;padding:16px;margin-top:12px">
+              <div style="font-weight:700;color:var(--leaf-green);margin-bottom:8px">📋 SAI Junior Football Trials 2025</div>
+              <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--gray-2)">
+                <span>📅 January 15–18, 2025 • Thyagraj Stadium, Delhi</span>
+                <span>👥 Ages 14–17 • All States Welcome</span>
+                <span>🏆 Selected players get 18-month residential coaching</span>
+              </div>
+              <button class="btn-apply" style="margin-top:12px" onclick="showToast('✅ Applied to Football Trials!')">Apply Now → 34 spots remaining</button>
+            </div>
+          </div>
+          <div class="post-actions">
+            <button class="post-action-btn" onclick="toggleLike(this)">👏 189 Claps</button>
+            <button class="post-action-btn" onclick="showToast('💬 Comments feature!')">💬 67 Comments</button>
+            <button class="post-action-btn" onclick="showToast('🔗 Link copied!')">🔗 Share</button>
+          </div>
+        </div>
+
+        <div class="feed-post" style="animation-delay:0.2s">
+          <div class="post-header">
+            <div class="post-author-avatar" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9)">🏢</div>
+            <div class="post-author-info">
+              <div class="post-author-name">JSW Sports Foundation</div>
+              <div class="post-author-meta">
+                <span class="post-role-tag badge-sponsor">Sponsor</span>
+                <span class="post-time">Yesterday</span>
+              </div>
+            </div>
+            <button class="post-more">⋯</button>
+          </div>
+          <div class="post-body">
+            <p class="post-text">🌟 <span class="highlight">Sponsorship Alert!</span> We are looking for 10 promising athletes in Olympic sports — Athletics, Wrestling, Archery, and Shooting. Priority given to athletes from rural areas and first-generation sports families.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+              <div style="background:var(--off-white);border-radius:10px;padding:14px;border:1px solid var(--border)">
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--saffron)">₹5L</div>
+                <div style="font-size:12px;color:var(--gray-3)">Annual Stipend</div>
+              </div>
+              <div style="background:var(--off-white);border-radius:10px;padding:14px;border:1px solid var(--border)">
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--saffron)">10</div>
+                <div style="font-size:12px;color:var(--gray-3)">Athlete Slots</div>
+              </div>
+            </div>
+          </div>
+          <div class="post-actions">
+            <button class="post-action-btn" onclick="toggleLike(this)">👏 412 Claps</button>
+            <button class="post-action-btn" onclick="showToast('💬 Comments feature!')">💬 94 Comments</button>
+            <button class="post-action-btn" onclick="showToast('🔗 Link copied!')">🔗 Share</button>
+          </div>
+        </div>
+
+        <div class="feed-post" style="animation-delay:0.3s">
+          <div class="post-header">
+            <div class="post-author-avatar" style="background:linear-gradient(135deg,#FF6B00,#FF8C3A)">🤼</div>
+            <div class="post-author-info">
+              <div class="post-author-name">Ananya Patel</div>
+              <div class="post-author-meta">
+                <span class="post-role-tag badge-athlete">Athlete</span>
+                <span class="post-time">2 days ago • Ahmedabad</span>
+              </div>
+            </div>
+            <button class="post-more">⋯</button>
+          </div>
+          <div class="post-body">
+            <p class="post-text">Just completed my first training camp at the <span class="highlight">Wrestling Academy, Sonipat</span>! 3 months ago I had zero formal training. AthLink connected me to Coach Mahavir Singh who took a chance on me. The power of this network is real. 🤼‍♀️💪</p>
+          </div>
+          <div class="post-actions">
+            <button class="post-action-btn" onclick="toggleLike(this)">👏 156 Claps</button>
+            <button class="post-action-btn" onclick="showToast('💬 Comments feature!')">💬 31 Comments</button>
+            <button class="post-action-btn" onclick="showToast('🔗 Link copied!')">🔗 Share</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- RIGHT -->
+    <aside class="sidebar-right">
+      <div class="side-widget">
+        <div class="widget-header">
+          <div class="widget-title">Discover Talent</div>
+          <div class="widget-see-all" onclick="switchView('search',null)">See All →</div>
+        </div>
+        <div class="widget-body">
+          <div class="discover-item" onclick="switchView('profile',null)">
+            <div class="discover-avatar" style="background:linear-gradient(135deg,#FF6B00,#FF4D00)">🏹</div>
+            <div class="discover-info">
+              <div class="discover-name">Arjun Tiwari</div>
+              <div class="discover-sub">Archery • Madhya Pradesh</div>
+            </div>
+            <button class="btn-connect" onclick="event.stopPropagation();showToast('✅ Connection request sent to Arjun!')">Connect</button>
+          </div>
+          <div class="discover-item">
+            <div class="discover-avatar" style="background:linear-gradient(135deg,#0A2E1F,#1A7A4A)">👨‍🏫</div>
+            <div class="discover-info">
+              <div class="discover-name">Coach Santosh</div>
+              <div class="discover-sub">Boxing • Mumbai</div>
+            </div>
+            <button class="btn-connect" onclick="showToast('✅ Connection request sent!')">Connect</button>
+          </div>
+          <div class="discover-item">
+            <div class="discover-avatar" style="background:linear-gradient(135deg,#FF6B00,#FF8C3A)">🏊</div>
+            <div class="discover-info">
+              <div class="discover-name">Deepa Murthy</div>
+              <div class="discover-sub">Swimming • Karnataka</div>
+            </div>
+            <button class="btn-connect" onclick="showToast('✅ Connection request sent to Deepa!')">Connect</button>
+          </div>
+          <div class="discover-item">
+            <div class="discover-avatar" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9)">🏢</div>
+            <div class="discover-info">
+              <div class="discover-name">Reliance Foundation</div>
+              <div class="discover-sub">Sponsor • Mumbai</div>
+            </div>
+            <button class="btn-connect" onclick="showToast('✅ Follow request sent!')">Follow</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-widget">
+        <div class="widget-header">
+          <div class="widget-title">🔥 Trending in Sports</div>
+        </div>
+        <div class="widget-body">
+          <div class="trend-item">
+            <div class="trend-tag">Badminton</div>
+            <div class="trend-name">#NationalBadmintonChamps</div>
+            <div class="trend-posts">2.4K posts this week</div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-tag">Cricket</div>
+            <div class="trend-name">#RanjiTrophy2024</div>
+            <div class="trend-posts">8.1K posts this week</div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-tag">Athletics</div>
+            <div class="trend-name">#NextNeerajChopra</div>
+            <div class="trend-posts">1.2K posts this week</div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-tag">Wrestling</div>
+            <div class="trend-name">#KustiKiBaat</div>
+            <div class="trend-posts">640 posts this week</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-impact-card">
+        <div class="sic-title">INDIA'S SPORTS<br>IMPACT</div>
+        <div class="sic-grid">
+          <div class="sic-stat"><div class="sic-val">42K</div><div class="sic-lbl">Athletes</div></div>
+          <div class="sic-stat"><div class="sic-val">28</div><div class="sic-lbl">States</div></div>
+          <div class="sic-stat"><div class="sic-val">₹8Cr</div><div class="sic-lbl">Sponsorships</div></div>
+          <div class="sic-stat"><div class="sic-val">1.2K</div><div class="sic-lbl">Opportunities</div></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== PROFILE VIEW ===== -->
+  <div id="view-profile">
+    <div class="profile-main">
+      <div class="profile-hero">
+        <div class="profile-hero-banner">
+          <div class="profile-hero-banner-text">BADMINTON</div>
+        </div>
+        <div class="profile-hero-content">
+          <div class="profile-hero-top">
+            <div>
+              <div class="profile-hero-avatar">🏸</div>
+            </div>
+            <div class="profile-hero-actions">
+              <button class="btn-follow" onclick="showToast('✅ Following Priya Sharma!')">Follow</button>
+              <button class="btn-message" onclick="switchView('messages',null)">Message</button>
+            </div>
+          </div>
+          <div class="profile-hero-name">Priya Sharma</div>
+          <div class="profile-hero-tagline">State-ranked Badminton player | Rajasthan | Chasing the national team 🏸</div>
+          <div class="profile-tags">
+            <span class="profile-tag tag-sport">🏸 Badminton</span>
+            <span class="profile-tag tag-location">📍 Jaipur, Rajasthan</span>
+            <span class="profile-tag tag-level">⭐ State Level</span>
+            <span class="profile-tag" style="background:rgba(0,200,122,0.1);color:var(--leaf-green)">✓ Verified</span>
+          </div>
+          <div class="profile-stats-row">
+            <div class="pstat"><div class="pstat-num">847</div><div class="pstat-lbl">Connections</div></div>
+            <div class="pstat"><div class="pstat-num">12.4K</div><div class="pstat-lbl">Profile Views</div></div>
+            <div class="pstat"><div class="pstat-num">89%</div><div class="pstat-lbl">Win Rate</div></div>
+            <div class="pstat"><div class="pstat-num">3</div><div class="pstat-lbl">Sponsors</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance Stats -->
+      <div class="profile-section">
+        <div class="psec-title"><span>📊</span> Performance Statistics</div>
+        <div class="perf-stats-grid">
+          <div class="perf-stat"><div class="perf-val">47</div><div class="perf-unit">matches</div><div class="perf-lbl">Total Matches</div></div>
+          <div class="perf-stat"><div class="perf-val">42</div><div class="perf-unit">wins</div><div class="perf-lbl">Victories</div></div>
+          <div class="perf-stat"><div class="perf-val">89</div><div class="perf-unit">%</div><div class="perf-lbl">Win Rate</div></div>
+          <div class="perf-stat"><div class="perf-val">320</div><div class="perf-unit">km/h</div><div class="perf-lbl">Smash Speed</div></div>
+          <div class="perf-stat"><div class="perf-val">4</div><div class="perf-unit">rank</div><div class="perf-lbl">State Ranking</div></div>
+          <div class="perf-stat"><div class="perf-val">7</div><div class="perf-unit">years</div><div class="perf-lbl">Experience</div></div>
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <div class="profile-section">
+        <div class="psec-title"><span>🏆</span> Achievements & Titles</div>
+        <div class="achievements-grid">
+          <div class="achievement-card">
+            <div class="ach-medal">🥇</div>
+            <div class="ach-info">
+              <div class="ach-label">Rajasthan State Champion</div>
+              <div class="ach-year">Badminton • 2024</div>
+            </div>
+          </div>
+          <div class="achievement-card">
+            <div class="ach-medal">🥇</div>
+            <div class="ach-info">
+              <div class="ach-label">Rajasthan State Champion</div>
+              <div class="ach-year">Badminton • 2023</div>
+            </div>
+          </div>
+          <div class="achievement-card">
+            <div class="ach-medal">🥈</div>
+            <div class="ach-info">
+              <div class="ach-label">North India Regional Cup</div>
+              <div class="ach-year">Badminton • 2023</div>
+            </div>
+          </div>
+          <div class="achievement-card">
+            <div class="ach-medal">🥉</div>
+            <div class="ach-info">
+              <div class="ach-label">National Sub-Junior</div>
+              <div class="ach-year">Badminton • 2022</div>
+            </div>
+          </div>
+          <div class="achievement-card">
+            <div class="ach-medal">🎓</div>
+            <div class="ach-info">
+              <div class="ach-label">SAI Advanced Certificate</div>
+              <div class="ach-year">Coaching • 2023</div>
+            </div>
+          </div>
+          <div class="achievement-card">
+            <div class="ach-medal">⭐</div>
+            <div class="ach-info">
+              <div class="ach-label">Rising Star Award</div>
+              <div class="ach-year">AthLink India • 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlight Videos -->
+      <div class="profile-section">
+        <div class="psec-title"><span>🎬</span> Highlight Reels</div>
+        <div class="highlight-grid">
+          <div class="highlight-item" onclick="showToast('🎬 Video playback feature!')">
+            🏸
+            <div class="highlight-play">▶</div>
+          </div>
+          <div class="highlight-item" style="background:linear-gradient(135deg,#1A2744,#0A2E1F)" onclick="showToast('🎬 Video playback feature!')">
+            🏆
+            <div class="highlight-play">▶</div>
+          </div>
+          <div class="highlight-item" style="background:linear-gradient(135deg,#2A1A0A,#4A2A0A)" onclick="showToast('🎬 Video playback feature!')">
+            💪
+            <div class="highlight-play">▶</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-sidebar">
+      <div class="sponsor-opp-card">
+        <div class="soc-title">💼 Sponsorship Opportunity</div>
+        <div class="soc-sub">3 sponsors are interested in your profile based on your performance and reach</div>
+        <button class="btn-sponsor-opp" onclick="switchView('opportunities',null)">View Offers →</button>
+      </div>
+
+      <div class="side-widget">
+        <div class="widget-header">
+          <div class="widget-title">About</div>
+        </div>
+        <div class="widget-body" style="padding:16px">
+          <p style="font-size:14px;color:var(--gray-2);line-height:1.7">Passionate badminton player from Jaipur with 7 years of competitive experience. Representing Rajasthan at national level. Aiming for the Indian National Team by 2026.</p>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-2)">
+              <span>📍</span> Jaipur, Rajasthan
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-2)">
+              <span>🏸</span> Badminton — Women's Singles
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-2)">
+              <span>🎓</span> Joined AthLink 2023
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-2)">
+              <span>🌐</span> Hindi, English
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-widget">
+        <div class="widget-header">
+          <div class="widget-title">🤝 My Sponsors</div>
+        </div>
+        <div class="widget-body">
+          <div class="discover-item">
+            <div class="discover-avatar" style="background:linear-gradient(135deg,#1A1A2E,#16213E)">🎾</div>
+            <div class="discover-info">
+              <div class="discover-name">Yonex India</div>
+              <div class="discover-sub">Equipment Partner</div>
+            </div>
+            <span style="font-size:10px;color:var(--mint);font-weight:700;background:rgba(0,200,122,0.1);padding:3px 7px;border-radius:5px">Active</span>
+          </div>
+          <div class="discover-item">
+            <div class="discover-avatar" style="background:linear-gradient(135deg,#FF6B00,#FF4D00)">🏅</div>
+            <div class="discover-info">
+              <div class="discover-name">Rajasthan Sports Board</div>
+              <div class="discover-sub">Government Scheme</div>
+            </div>
+            <span style="font-size:10px;color:var(--mint);font-weight:700;background:rgba(0,200,122,0.1);padding:3px 7px;border-radius:5px">Active</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SEARCH/DISCOVER VIEW ===== -->
+  <div id="view-search">
+    <div class="search-hero">
+      <div class="search-hero-title">🔍 Discover India's Sports Talent</div>
+      <div class="search-hero-sub">Find athletes, coaches, and sponsors across all 28 states and 8 union territories</div>
+      <div class="big-search-wrap">
+        <div class="big-search-icon">🔍</div>
+        <input class="big-search-input" type="text" placeholder="Search by name, sport, state, or achievement...">
+      </div>
+    </div>
+
+    <div class="search-filters-bar">
+      <div class="sf-group">
+        <div class="sf-label">Role</div>
+        <select class="sf-select">
+          <option>All Roles</option>
+          <option>Athletes</option>
+          <option>Coaches</option>
+          <option>Sponsors</option>
+        </select>
+      </div>
+      <div class="sf-group">
+        <div class="sf-label">Sport</div>
+        <select class="sf-select">
+          <option>All Sports</option>
+          <option>Cricket</option>
+          <option>Badminton</option>
+          <option>Football</option>
+          <option>Kabaddi</option>
+          <option>Wrestling</option>
+          <option>Athletics</option>
+          <option>Shooting</option>
+          <option>Archery</option>
+          <option>Boxing</option>
+          <option>Swimming</option>
+          <option>Hockey</option>
+        </select>
+      </div>
+      <div class="sf-group">
+        <div class="sf-label">State</div>
+        <select class="sf-select">
+          <option>All States</option>
+          <option>Uttar Pradesh</option>
+          <option>Maharashtra</option>
+          <option>Delhi</option>
+          <option>Punjab</option>
+          <option>Haryana</option>
+          <option>Rajasthan</option>
+          <option>Gujarat</option>
+          <option>Jharkhand</option>
+          <option>Bihar</option>
+        </select>
+      </div>
+      <div class="sf-group">
+        <div class="sf-label">Level</div>
+        <select class="sf-select">
+          <option>All Levels</option>
+          <option>National</option>
+          <option>State</option>
+          <option>District</option>
+          <option>Grassroots</option>
+        </select>
+      </div>
+      <button class="btn-search-go" onclick="showToast('🔍 Searching across India...')">Search</button>
+    </div>
+
+    <div class="search-results-header">
+      <div class="srh-title">Featured Talent</div>
+      <div class="srh-count">Showing 42,000+ profiles</div>
+    </div>
+
+    <div class="athletes-grid">
+      <div class="athlete-card" onclick="switchView('profile',null)">
+        <div class="ac-banner" data-sport="BADMINTON" style="background:linear-gradient(135deg,#0A2E1F,#1A7A4A)"></div>
+        <div class="ac-body">
+          <div class="ac-avatar">🏸</div>
+          <div class="ac-name">Priya Sharma</div>
+          <div class="ac-sport">Badminton • Women's Singles</div>
+          <div class="ac-tags">
+            <span class="ac-tag">Rajasthan</span>
+            <span class="ac-tag highlight">State Champ</span>
+            <span class="ac-tag">89% Win Rate</span>
+          </div>
+          <div class="ac-stats">
+            <div><div class="ac-stat-v">47</div><div class="ac-stat-l">Matches</div></div>
+            <div><div class="ac-stat-v">3</div><div class="ac-stat-l">Titles</div></div>
+          </div>
+          <button class="btn-view-profile">View Profile →</button>
+        </div>
+      </div>
+
+      <div class="athlete-card" onclick="switchView('profile',null)">
+        <div class="ac-banner" data-sport="ARCHERY" style="background:linear-gradient(135deg,#1A0A2E,#2E1A6E)"></div>
+        <div class="ac-body">
+          <div class="ac-avatar" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9)">🏹</div>
+          <div class="ac-name">Arjun Tiwari</div>
+          <div class="ac-sport">Archery • Mixed</div>
+          <div class="ac-tags">
+            <span class="ac-tag">Madhya Pradesh</span>
+            <span class="ac-tag highlight">National Qualifier</span>
+          </div>
+          <div class="ac-stats">
+            <div><div class="ac-stat-v">24</div><div class="ac-stat-l">Gold Medals</div></div>
+            <div><div class="ac-stat-v">3</div><div class="ac-stat-l">Nationals</div></div>
+          </div>
+          <button class="btn-view-profile" onclick="showToast('👤 Viewing Arjun\\'s profile')">View Profile →</button>
+        </div>
+      </div>
+
+      <div class="athlete-card">
+        <div class="ac-banner" data-sport="WRESTLING" style="background:linear-gradient(135deg,#2E0A0A,#6E1A1A)"></div>
+        <div class="ac-body">
+          <div class="ac-avatar" style="background:linear-gradient(135deg,#DC2626,#991B1B)">🤼</div>
+          <div class="ac-name">Ananya Patel</div>
+          <div class="ac-sport">Wrestling • Women's 62kg</div>
+          <div class="ac-tags">
+            <span class="ac-tag">Gujarat</span>
+            <span class="ac-tag highlight">Rising Star ⭐</span>
+          </div>
+          <div class="ac-stats">
+            <div><div class="ac-stat-v">18</div><div class="ac-stat-l">Bouts</div></div>
+            <div><div class="ac-stat-v">2</div><div class="ac-stat-l">State Titles</div></div>
+          </div>
+          <button class="btn-view-profile" onclick="showToast('👤 Viewing Ananya\\'s profile')">View Profile →</button>
+        </div>
+      </div>
+
+      <div class="athlete-card">
+        <div class="ac-banner" data-sport="CRICKET" style="background:linear-gradient(135deg,#0A1A2E,#1A4A6E)"></div>
+        <div class="ac-body">
+          <div class="ac-avatar" style="background:linear-gradient(135deg,#0284C7,#0369A1)">🏏</div>
+          <div class="ac-name">Rohit Pandey</div>
+          <div class="ac-sport">Cricket • All-rounder</div>
+          <div class="ac-tags">
+            <span class="ac-tag">Uttar Pradesh</span>
+            <span class="ac-tag">U-23 State</span>
+          </div>
+          <div class="ac-stats">
+            <div><div class="ac-stat-v">62</div><div class="ac-stat-l">Matches</div></div>
+            <div><div class="ac-stat-v">4</div><div class="ac-stat-l">50+ Scores</div></div>
+          </div>
+          <button class="btn-view-profile" onclick="showToast('👤 Viewing Rohit\\'s profile')">View Profile →</button>
+        </div>
+      </div>
+
+      <div class="athlete-card">
+        <div class="ac-banner" data-sport="BOXING" style="background:linear-gradient(135deg,#1A0A0A,#4A0A0A)"></div>
+        <div class="ac-body">
+          <div class="ac-avatar" style="background:linear-gradient(135deg,#FF6B00,#DC2626)">🥊</div>
+          <div class="ac-name">Sunita Kumari</div>
+          <div class="ac-sport">Boxing • Women's 57kg</div>
+          <div class="ac-tags">
+            <span class="ac-tag">Jharkhand</span>
+            <span class="ac-tag highlight">District Champ</span>
+          </div>
+          <div class="ac-stats">
+            <div><div class="ac-stat-v">22</div><div class="ac-stat-l">Fights</div></div>
+            <div><div class="ac-stat-v">18</div><div class="ac-stat-l">Wins (KO: 7)</div></div>
+          </div>
+          <button class="btn-view-profile" onclick="showToast('👤 Viewing Sunita\\'s profile')">View Profile →</button>
+        </div>
+      </div>
+
+      <div class="athlete-card">
+        <div class="ac-banner" data-sport="ATHLETICS" style="background:linear-gradient(135deg,#0A1A0A,#1A4A1A)"></div>
+        <div class="ac-body">
+          <div class="ac-avatar" style="background:linear-gradient(135deg,#16A34A,#15803D)">🏃</div>
+          <div class="ac-name">Ranjit Oraon</div>
+          <div class="ac-sport">Athletics • 400m & 800m</div>
+          <div class="ac-tags">
+            <span class="ac-tag">Jharkhand</span>
+            <span class="ac-tag highlight">National Qualifier</span>
+          </div>
+          <div class="ac-stats">
+            <div><div class="ac-stat-v">46.8s</div><div class="ac-stat-l">400m PB</div></div>
+            <div><div class="ac-stat-v">5</div><div class="ac-stat-l">State Medals</div></div>
+          </div>
+          <button class="btn-view-profile" onclick="showToast('👤 Viewing Ranjit\\'s profile')">View Profile →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MESSAGES VIEW ===== -->
+  <div id="view-messages">
+    <div class="messages-list">
+      <div class="messages-list-header">
+        <div class="ml-title">Messages</div>
+        <button class="btn-new-msg" onclick="showToast('💬 New conversation feature!')">✏</button>
+      </div>
+      <div class="messages-search-wrap">
+        <input class="messages-search" type="text" placeholder="Search messages...">
+      </div>
+      <div class="conversation-list">
+        <div class="conv-item active" onclick="selectConv(this,'Coach Ravi Kumar','👨‍🏫','Football Coach — Delhi')">
+          <div class="conv-avatar" style="background:linear-gradient(135deg,#0A2E1F,#1A7A4A)">
+            👨‍🏫
+            <div class="conv-online"></div>
+          </div>
+          <div class="conv-info">
+            <div class="conv-name">Coach Ravi Kumar</div>
+            <div class="conv-preview">Hi! I saw your profile and I'm interested in...</div>
+          </div>
+          <div class="conv-meta">
+            <div class="conv-time">2m</div>
+            <div class="conv-unread">2</div>
+          </div>
+        </div>
+        <div class="conv-item" onclick="selectConv(this,'JSW Sports Foundation','🏢','Sponsor')">
+          <div class="conv-avatar" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9)">🏢</div>
+          <div class="conv-info">
+            <div class="conv-name">JSW Sports Foundation</div>
+            <div class="conv-preview">We'd like to discuss sponsorship opportunities...</div>
+          </div>
+          <div class="conv-meta">
+            <div class="conv-time">1h</div>
+            <div class="conv-unread">1</div>
+          </div>
+        </div>
+        <div class="conv-item" onclick="selectConv(this,'Arjun Tiwari','🏹','Athlete — Archery')">
+          <div class="conv-avatar" style="background:linear-gradient(135deg,#FF6B00,#FF4D00)">
+            🏹
+            <div class="conv-online"></div>
+          </div>
+          <div class="conv-info">
+            <div class="conv-name">Arjun Tiwari</div>
+            <div class="conv-preview">Great match yesterday! Your smash technique...</div>
+          </div>
+          <div class="conv-meta">
+            <div class="conv-time">3h</div>
+          </div>
+        </div>
+        <div class="conv-item" onclick="selectConv(this,'Yonex India','🎾','Equipment Sponsor')">
+          <div class="conv-avatar" style="background:linear-gradient(135deg,#1A1A2E,#16213E)">🎾</div>
+          <div class="conv-info">
+            <div class="conv-name">Yonex India</div>
+            <div class="conv-preview">Your new racquet has been dispatched...</div>
+          </div>
+          <div class="conv-meta">
+            <div class="conv-time">1d</div>
+          </div>
+        </div>
+        <div class="conv-item" onclick="selectConv(this,'Deepa Murthy','🏊','Athlete — Swimming')">
+          <div class="conv-avatar" style="background:linear-gradient(135deg,#0284C7,#0369A1)">🏊</div>
+          <div class="conv-info">
+            <div class="conv-name">Deepa Murthy</div>
+            <div class="conv-preview">Hey! Are you coming to the SAI camp next month?</div>
+          </div>
+          <div class="conv-meta">
+            <div class="conv-time">2d</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-area">
+      <div class="chat-header">
+        <div class="chat-header-avatar" id="chat-avatar">👨‍🏫</div>
+        <div class="chat-header-info">
+          <div class="chat-header-name" id="chat-name">Coach Ravi Kumar</div>
+          <div class="chat-header-status" id="chat-status">● Online — Football Coach, Delhi</div>
+        </div>
+        <div class="chat-header-actions">
+          <button class="chat-action-btn" onclick="showToast('📞 Voice call feature!')">📞</button>
+          <button class="chat-action-btn" onclick="showToast('📹 Video call feature!')">📹</button>
+          <button class="chat-action-btn" onclick="showToast('ℹ️ Profile info panel!')">ℹ️</button>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="msg-bubble msg-received">
+          Hi Priya! I came across your profile on AthLink. Your state championship win is impressive! 🏸
+          <span class="msg-time">10:42 AM</span>
+        </div>
+        <div class="msg-bubble msg-sent">
+          Thank you Coach! Your coaching record is amazing. 240 athletes trained is incredible!
+          <span class="msg-time">10:45 AM</span>
+        </div>
+        <div class="msg-bubble msg-received">
+          I'm running a specialized training camp for badminton players in January. I think you'd be a great fit. Would you be interested?
+          <span class="msg-time">10:47 AM</span>
+        </div>
+        <div class="msg-bubble msg-sent">
+          Absolutely! I've been looking for advanced coaching. Can you share the details about the camp?
+          <span class="msg-time">10:49 AM</span>
+        </div>
+        <div class="msg-bubble msg-received">
+          It's a 3-week intensive camp at Siri Fort Sports Complex, Delhi. Dates: Jan 15–Feb 4. Free for selected athletes. I can send the official details to your email. 🏸
+          <span class="msg-time">10:52 AM</span>
+        </div>
+      </div>
+
+      <div class="chat-input-wrap">
+        <input class="chat-input" type="text" placeholder="Type a message..." id="chat-input" onkeypress="if(event.key==='Enter')sendMessage()">
+        <button class="chat-action-btn" onclick="showToast('📎 Attach file feature!')">📎</button>
+        <button class="btn-send" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== OPPORTUNITIES VIEW ===== -->
+  <div id="view-opportunities">
+    <div class="opp-main">
+      <div class="opp-header">
+        <div class="opp-header-top">
+          <div class="opp-title">💼 Opportunities</div>
+          <button class="btn-post-opp" onclick="openModal('modal-opp')">+ Post Opportunity</button>
+        </div>
+        <div class="opp-tabs">
+          <button class="opp-tab active" onclick="setOppTab(this)">All</button>
+          <button class="opp-tab" onclick="setOppTab(this)">Sponsorships</button>
+          <button class="opp-tab" onclick="setOppTab(this)">Trials</button>
+          <button class="opp-tab" onclick="setOppTab(this)">Training Programs</button>
+          <button class="opp-tab" onclick="setOppTab(this)">Mentorships</button>
+        </div>
+      </div>
+
+      <!-- Opp Card 1 -->
+      <div class="opp-card">
+        <div class="opp-card-header">
+          <div class="opp-org-logo" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9)">🏢</div>
+          <div>
+            <div class="opp-org-name">JSW Sports Foundation</div>
+            <div class="opp-title-text">JSW Sports Excellence Scholarship 2025</div>
+            <div class="opp-badges">
+              <span class="opp-badge badge-type">💰 Sponsorship</span>
+              <span class="opp-badge badge-sport">🏹 Archery</span>
+              <span class="opp-badge badge-sport">🏊 Swimming</span>
+              <span class="opp-badge badge-level">National Level</span>
+              <span class="opp-badge badge-new">🆕 New</span>
+            </div>
+          </div>
+        </div>
+        <div class="opp-card-body">
+          <p class="opp-desc">Annual scholarship for 10 promising athletes in Olympic disciplines. Priority for first-generation athletes and rural talent. Full financial support including training, equipment, and travel.</p>
+          <div class="opp-details">
+            <div class="opp-detail"><strong>₹5,00,000</strong> Annual</div>
+            <div class="opp-detail">📍 Pan India</div>
+            <div class="opp-detail">👥 10 slots</div>
+            <div class="opp-detail">🎯 Ages 16–25</div>
+          </div>
+        </div>
+        <div class="opp-card-footer">
+          <div class="opp-deadline">Deadline: <strong>Jan 31, 2025</strong></div>
+          <button class="btn-apply" onclick="showToast('✅ Application submitted for JSW Scholarship!')">Apply Now →</button>
+        </div>
+      </div>
+
+      <!-- Opp Card 2 -->
+      <div class="opp-card">
+        <div class="opp-card-header">
+          <div class="opp-org-logo" style="background:linear-gradient(135deg,#0A2E1F,#1A7A4A)">👨‍🏫</div>
+          <div>
+            <div class="opp-org-name">SAI — Sports Authority of India</div>
+            <div class="opp-title-text">National Badminton Development Camp</div>
+            <div class="opp-badges">
+              <span class="opp-badge badge-type">🏋️ Training Program</span>
+              <span class="opp-badge badge-sport">🏸 Badminton</span>
+              <span class="opp-badge badge-location">📍 Hyderabad</span>
+            </div>
+          </div>
+        </div>
+        <div class="opp-card-body">
+          <p class="opp-desc">3-month residential training camp at Pullela Gopichand Academy. World-class coaching, sports science support, and exposure to international-level training methodology.</p>
+          <div class="opp-details">
+            <div class="opp-detail"><strong>Free</strong> Residential</div>
+            <div class="opp-detail">📍 Hyderabad, Telangana</div>
+            <div class="opp-detail">👥 20 players</div>
+            <div class="opp-detail">🗓 Mar 1 – May 31</div>
+          </div>
+        </div>
+        <div class="opp-card-footer">
+          <div class="opp-deadline">Deadline: <strong>Feb 15, 2025</strong></div>
+          <button class="btn-apply" onclick="showToast('✅ Application submitted for SAI Camp!')">Apply Now →</button>
+        </div>
+      </div>
+
+      <!-- Opp Card 3 -->
+      <div class="opp-card">
+        <div class="opp-card-header">
+          <div class="opp-org-logo" style="background:linear-gradient(135deg,#FF6B00,#FF4D00)">🏟️</div>
+          <div>
+            <div class="opp-org-name">Football Federation of India (AIFF)</div>
+            <div class="opp-title-text">Junior Nationals Football Trials 2025</div>
+            <div class="opp-badges">
+              <span class="opp-badge badge-type">⚽ Trial</span>
+              <span class="opp-badge badge-sport">⚽ Football</span>
+              <span class="opp-badge badge-location">📍 Delhi</span>
+              <span class="opp-badge badge-level">Under-17</span>
+            </div>
+          </div>
+        </div>
+        <div class="opp-card-body">
+          <p class="opp-desc">Open trials for the national Under-17 football squad. All states and UTs welcome. Selected players will represent India in the AFC U17 qualifiers. No city or academy bias.</p>
+          <div class="opp-details">
+            <div class="opp-detail">📍 Thyagraj Stadium, Delhi</div>
+            <div class="opp-detail">📅 Jan 20–23, 2025</div>
+            <div class="opp-detail">🎯 Ages 14–17</div>
+            <div class="opp-detail">👥 34 spots</div>
+          </div>
+        </div>
+        <div class="opp-card-footer">
+          <div class="opp-deadline">Deadline: <strong>Jan 15, 2025</strong></div>
+          <button class="btn-apply" onclick="showToast('✅ Application submitted for Football Trials!')">Apply Now →</button>
+        </div>
+      </div>
+
+      <!-- Opp Card 4 -->
+      <div class="opp-card">
+        <div class="opp-card-header">
+          <div class="opp-org-logo" style="background:linear-gradient(135deg,#1A0A2E,#2E1A6E)">🎓</div>
+          <div>
+            <div class="opp-org-name">Olympic Gold Quest (OGQ)</div>
+            <div class="opp-title-text">Mentorship Program for Olympic Aspirants</div>
+            <div class="opp-badges">
+              <span class="opp-badge badge-type">🤝 Mentorship</span>
+              <span class="opp-badge badge-sport">🏹 Multi-Sport</span>
+              <span class="opp-badge badge-level">National Level</span>
+            </div>
+          </div>
+        </div>
+        <div class="opp-card-body">
+          <p class="opp-desc">1-year mentorship from former Olympians and international coaches. Personalized training plans, mental conditioning, and nutrition guidance for athletes targeting Paris 2028.</p>
+          <div class="opp-details">
+            <div class="opp-detail">🌐 Online + Offline</div>
+            <div class="opp-detail">👥 15 athletes</div>
+            <div class="opp-detail">📅 Feb 2025 Start</div>
+            <div class="opp-detail"><strong>Free</strong></div>
+          </div>
+        </div>
+        <div class="opp-card-footer">
+          <div class="opp-deadline">Deadline: <strong>Jan 25, 2025</strong></div>
+          <button class="btn-apply" onclick="showToast('✅ Applied to OGQ Mentorship Program!')">Apply Now →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="opp-sidebar">
+      <div class="stats-impact-card">
+        <div class="sic-title">OPPORTUNITY<br>IMPACT</div>
+        <div class="sic-grid">
+          <div class="sic-stat"><div class="sic-val">1.2K</div><div class="sic-lbl">Active</div></div>
+          <div class="sic-stat"><div class="sic-val">₹8Cr</div><div class="sic-lbl">Total Value</div></div>
+          <div class="sic-stat"><div class="sic-val">4.8K</div><div class="sic-lbl">Placements</div></div>
+          <div class="sic-stat"><div class="sic-val">28</div><div class="sic-lbl">States</div></div>
+        </div>
+      </div>
+
+      <div class="side-widget">
+        <div class="widget-header">
+          <div class="widget-title">🎯 Matched For You</div>
+        </div>
+        <div class="widget-body" style="padding:16px">
+          <div style="background:linear-gradient(135deg,rgba(255,107,0,0.08),rgba(255,107,0,0.03));border:1px solid rgba(255,107,0,0.15);border-radius:12px;padding:14px;margin-bottom:12px">
+            <div style="font-weight:700;font-size:13px;color:var(--text-dark);margin-bottom:4px">🏸 Yonex Badminton Grant</div>
+            <div style="font-size:12px;color:var(--gray-3);margin-bottom:8px">96% profile match • ₹2L value</div>
+            <button class="btn-apply" style="font-size:12px;padding:7px 14px" onclick="showToast('✅ Applied to Yonex Grant!')">Quick Apply</button>
+          </div>
+          <div style="background:rgba(0,200,122,0.07);border:1px solid rgba(0,200,122,0.15);border-radius:12px;padding:14px">
+            <div style="font-weight:700;font-size:13px;color:var(--text-dark);margin-bottom:4px">📍 Rajasthan Sports Scheme</div>
+            <div style="font-size:12px;color:var(--gray-3);margin-bottom:8px">State-level grant • Your home state</div>
+            <button class="btn-apply" style="font-size:12px;padding:7px 14px;background:linear-gradient(135deg,var(--leaf-green),#138808)" onclick="showToast('✅ Applied to Rajasthan Scheme!')">Quick Apply</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-widget">
+        <div class="widget-header">
+          <div class="widget-title">📋 My Applications</div>
+        </div>
+        <div class="widget-body" style="padding:16px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--mint);flex-shrink:0"></div>
+              <div style="flex:1;font-size:13px;color:var(--text-dark)">SAI Training Camp</div>
+              <span style="font-size:11px;font-weight:700;color:var(--mint)">Under Review</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--saffron);flex-shrink:0"></div>
+              <div style="flex:1;font-size:13px;color:var(--text-dark)">Yonex Equipment</div>
+              <span style="font-size:11px;font-weight:700;color:var(--saffron)">Shortlisted</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:8px;height:8px;border-radius:50%;background:#16A34A;flex-shrink:0"></div>
+              <div style="flex:1;font-size:13px;color:var(--text-dark)">Raj Sports Board</div>
+              <span style="font-size:11px;font-weight:700;color:#16A34A">Approved ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end #page-app -->
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script src="athlink-script.js"></script>
+</html>
